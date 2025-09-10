@@ -1,0 +1,6 @@
+rootProject.name = 'grpc-poc'
+
+include 'product-api'
+include 'product-server'
+include 'order-client'
+

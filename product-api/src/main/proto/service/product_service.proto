@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package service;
+
+import "data/product_data.proto";
+
+option java_multiple_files = true;
+option java_package = "com.example.product.proto.service";
+
+service ProductService {
+  rpc GetProduct(GetProductRequest) returns (GetProductResponse);
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+  rpc CreateProduct(CreateProductRequest) returns (CreateProductResponse);
+}
+
+message GetProductRequest {
+  string id = 1;
+}
+
+message GetProductResponse {
+  data.Product product = 1;
+}
+
+message ListProductsRequest {}
+
+message ListProductsResponse {
+  repeated data.Product products = 1;
+}
+
+message CreateProductRequest {
+  data.Product product = 1;
+}
+
+message CreateProductResponse {
+  bool success = 1;
+}
+

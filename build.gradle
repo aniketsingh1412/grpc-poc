@@ -1,0 +1,17 @@
+plugins {
+    id 'java'
+}
+
+allprojects {
+    group = 'com.example'
+    version = '1.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+// Centralize all build outputs under root build directory
+subprojects {
+    buildDir = "${rootProject.buildDir}/${project.name}"
+}
